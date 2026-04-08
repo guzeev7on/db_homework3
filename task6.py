@@ -7,17 +7,10 @@ DB_NAME = "shopsmart"
 
 
 def check_replica_set(client: MongoClient) -> None:
-    """
-    Проверяем, что MongoDB запущена как replica set.
-    Иначе транзакции работать не будут.
-    """
     hello = client.admin.command("hello")
 
     if not hello.get("setName"):
-        raise RuntimeError(
-            "MongoDB запущена не как replica set. "
-            "Для транзакций нужно запустить mongod с --replSet и выполнить rs.initiate()."
-        )
+        raise RuntimeError("ошибка")
 
 
 def cancel_order_transaction(db, order_id: int) -> None:
@@ -67,8 +60,8 @@ def main():
 
         db = client[DB_NAME]
 
-        order_id = 1001  # можно поменять на любой существующий заказ
-
+        order_id = 1001 
+        
         print("До транзакции:")
         order_before = db.orders.find_one({"_id": order_id})
         print("Заказ:", order_before)
